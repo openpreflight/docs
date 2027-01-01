@@ -66,6 +66,15 @@ The checkout and the files that the build writes must stay below
 `max_workspace_bytes` (1 GiB by default). If the workspace is larger, the job
 fails. Refer to [Settings](/reference/configuration/#settings).
 
+## Processes in the background
+
+A step ends when its command ends. Example: with `npm start & npm test`, the
+step ends when `npm test` ends.
+
+If a process in the background keeps the output of the step open, the server
+waits three seconds and then stops it. Start a process again in each step that
+uses it.
+
 ## Where the commands come from
 
 A value in the pipeline file replaces the value from the binding or the

@@ -48,6 +48,7 @@ The record of the job is different for a signal and for a kill.
 Compose sets `stop_grace_period: 30s` to match the wait. If you make it shorter, the container runtime kills the server before the jobs are cancelled. You then get the kill result.
 
 - After a signal, the Check Run is cancelled. The server does not retry a cancelled job. To run it again, refer to [Cancel and re-run](/use/runs/#cancel-and-re-run).
+- After the third kill of the same job, the server does not run it again. The job fails, and the Check Run gives the cause. The job itself can cause the kill, for example if it uses all the memory.
 - After a kill, the job uses the Check Run that it made before the kill, and sets it back to `in_progress`.
 - If GitHub does not accept that change, the server makes a new Check Run. Example: the Check Run was deleted, or the App was installed again.
 
@@ -77,7 +78,12 @@ The versions use semantic versioning:
 | Patch | Corrections, UI and docs. No schema change and no contract change. |
 
 A minor release can contain a migration. "New items only" means that your current configuration does the same thing after the upgrade. It does not mean that the schema does not change.
-Thus, make a backup before a minor upgrade also.
+
+A patch release can contain a migration that corrects data. It does not change the schema.
+Release 2.5.1 has one: `0011_rerun_keeps_fork`. Before 2.5.1, a re-run of a fork pull request was not recorded as a fork job.
+The migration corrects these records, thus the server applies the [fork settings](/configure/fork-pull-requests/) if you run them again.
+
+Thus, make a backup before each upgrade.
 
 ## Related
 

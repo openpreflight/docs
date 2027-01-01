@@ -117,7 +117,12 @@ The pipeline file is in the repository, at `default_pipeline_file` or at the
 | `install` | the binding command, then the inferred command | The install command. |
 | `test` | the binding command, then the inferred command | The test command. |
 | `build` | the binding command, then the inferred command | The build command. |
-| `timeout` | `timeout_seconds` of the binding, then `default_timeout_seconds` | The job timeout, as a Go duration: `15m`, `90s` or `1h30m`. The value must be more than zero. |
+| `timeout` | `timeout_seconds` of the binding, then `default_timeout_seconds` | The job timeout, as a Go duration: `15m`, `90s` or `1h30m`. The value must be more than zero. It can be longer or shorter than the default. For a fork job, refer to [Limits of a fork job](/configure/fork-pull-requests/#limits-of-a-fork-job). |
+
+The server ignores a key that is not in this table, for example `tests`. The
+job runs, and the log, the [dry run](/configure/dry-run/) and the Check Run
+summary give a warning with the name of the key. There is no warning for a key
+that starts with `x-`. Use such a key for your own data.
 
 A non-empty `runtime`, or a fork job, runs the steps with `docker run`. If the
 Docker engine is not available, the job fails. An image name must not contain

@@ -60,6 +60,13 @@ repository itself does not use it.
 The [dry run](/configure/dry-run/) resolves a commit of the repository, not a
 fork pull request. Thus it does not show the `default_runtime` value for forks.
 
+## Limits of a fork job
+
+- The `timeout:` key of a fork commit can only make the timeout shorter. If the
+  value is longer, the server ignores it, and the log shows a warning.
+- A fork job does not cancel a job of your repository, also if the two branches
+  have the same name.
+
 ## If a fork pull request is skipped
 
 A fork pull request that the server does not run gets a Check Run that
