@@ -23,7 +23,7 @@ rows in the SQLite database. You change them in the UI or with the
 | `CI_WORKSPACE_HOST` | empty | The host path of `WORKSPACE_DIR`, for the source of `docker run -v`. Set it only if the server translates the mount table incorrectly. Refer to [Docker engine access](/deploy/deployment/#docker-engine-access). |
 | `LISTEN_ADDR` | `:8080` | The address of the HTTP server. |
 | `DATA_DIR` | `/data` | The directory for `ci.db` and `logs/`. It must be a persistent volume. |
-| `WORKSPACE_DIR` | `/workspace` | The directory for the checkout of each job. A backup of this directory is not necessary. |
+| `WORKSPACE_DIR` | `/workspace` | The directory for the checkout of each job and for the dependency caches. A backup of this directory is not necessary. |
 | `DOCKER_GID` | `998` | A Compose variable. The server does not read it. It adds uid 10001 to the group of the Docker socket. Refer to [Docker engine access](/deploy/deployment/#docker-engine-access). |
 
 There is no `GITHUB_APP_ID` and no `CI_ALLOWED_REPOS`. The GitHub Apps and the
@@ -43,7 +43,7 @@ server cannot decrypt the stored private keys and tokens.
 ## Settings
 
 The settings are one row (`id = 1`) in the database. Change them in **Settings**
-in the UI (**Configuration**, **Runner**, **Logs**, **Admin**), or with
+in the UI (**Configuration**, **Runner**, **Logs**), or with
 `PATCH /api/v1/settings`.
 
 | Name | Default | Meaning |
@@ -55,7 +55,11 @@ in the UI (**Configuration**, **Runner**, **Logs**, **Admin**), or with
 | `max_concurrent_jobs` | `1` | The number of jobs that the server runs at the same time. No environment variable sets it. The UI limit is 32. The API has no limit. |
 | `max_log_bytes` | 10 MiB | The maximum size of a job log. At this size, the log stops, but the job continues. |
 | `max_workspace_bytes` | 1 GiB | The maximum size of a job workspace: the checkout and the files that the build writes. If the value is `0`, the server does not do the check. |
-| `log_retention_days` | `14` | The number of days that the server keeps job rows and their log files. |
+| `log_retention_days` | `14` | The number of days that the server keeps job rows, their log files and the webhook deliveries. |
+| `job_memory_mb` | `0` | The maximum memory of one Docker job, in MiB, without swap. If a step uses more, the kernel stops it. `0` is no limit. The minimum is `64`. From 2.6.0. |
+| `job_cpus` | `0` | The maximum CPU time of one Docker job, as a number of CPUs, for example `1.5`. `0` is no limit. From 2.6.0. |
+| `job_pids_limit` | `4096` | The maximum number of processes in one Docker job. `0` is no limit. The minimum is `32`. From 2.6.0. |
+| `repo_cache_mb` | `2048` | The maximum size of the [dependency cache](/configure/dependency-cache/) of one repository, in MiB. `0` is no limit. The minimum is `64`. From 2.6.0. |
 | `default_runtime` | empty | The Docker image for a fork job if its pipeline file has no `runtime:`. It applies to fork commits only. |
 | `skip_fork_prs` | `true` | If `true`, the server does not run fork pull requests. Their Check Runs complete as `skipped`. To save `false`, Docker and `default_runtime` are necessary. Refer to [Fork pull requests](/configure/fork-pull-requests/). |
 
@@ -68,14 +72,21 @@ complete. A higher value runs more jobs on this host only, and the server does
 not send jobs to other hosts. Each job uses its own checkout in `WORKSPACE_DIR`
 and its own log in `DATA_DIR`, thus the disk use increases with the value.
 
+The limits for a Docker job do not apply to the process executor. A job that runs
+as a process can use all the memory of the host. Keep the sum of `job_memory_mb`
+for all concurrent jobs below the memory of the Docker host.
+
 The server measures the workspace after the clone and between the steps. If
 the workspace is larger than `max_workspace_bytes`, the job fails. The server
 deletes the workspace of a job when the job ends. Make `WORKSPACE_DIR` equal
-to or larger than `max_workspace_bytes` multiplied by `max_concurrent_jobs`.
+to or larger than `max_workspace_bytes` multiplied by `max_concurrent_jobs`. Add
+`repo_cache_mb` for each repository that has a dependency cache.
 
 Each hour, the server deletes the expired sessions. Then it deletes the job
 rows and log files that are older than `log_retention_days`. It does not delete
-jobs with the status `queued` or `in_progress`. The server deletes nothing else automatically.
+jobs with the status `queued` or `in_progress`. It also deletes the webhook
+deliveries above its limit, and each dependency cache that no binding uses.
+The server deletes nothing else automatically.
 
 ## Binding fields
 
@@ -99,6 +110,7 @@ webhook for a different repository. To configure a binding, refer to
 | `test_cmd` | empty | The test command, if the pipeline file has no commands. |
 | `build_cmd` | empty | The build command, if the pipeline file has no commands. |
 | `shareable_logs` | `false` | If `true`, a person without a session can read the logs. Refer to [Shareable logs](/use/logs/#shareable-logs). |
+| `cache` | `false` | If `true`, the jobs of the repository keep their downloaded packages. Refer to [Dependency cache](/configure/dependency-cache/). From 2.6.0. |
 | `on_empty_pipeline` | `skip` | The result when no step resolves: `skip` or `fail`. Refer to [Skip reasons](/use/runs/#skip-reasons). |
 
 `branches` and `paths` accept a list with commas, spaces or new lines between

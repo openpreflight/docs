@@ -81,5 +81,9 @@ A value in the pipeline file replaces the value from the binding or the
 inferred defaults. If the file sets one command, it supplies all three. The full order is in
 [How configuration resolves](/reference/resolution/).
 
+To give a token to a step, use a [secret](/configure/secrets/). To keep the
+downloaded packages between jobs, use the
+[dependency cache](/configure/dependency-cache/).
+
 To see the plan for a commit before you push, use the
 [dry run](/configure/dry-run/).

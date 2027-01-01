@@ -15,7 +15,7 @@ Browser / CLI ──session/Bearer──► api │                ├── git
                                       │                ├── workspace (fetch SHA, detach, strip remote)
                                       └── store        ├── pipeline (.ci.yml + binding + package.json)
                                             │          └── executor (process, or docker run)
-                                            └── secret (AES-256-GCM for PEM / webhook / Coolify token)
+                                            └── secret (AES-256-GCM for all stored secrets)
 ```
 
 ## Packages
@@ -35,6 +35,7 @@ Browser / CLI ──session/Bearer──► api │                ├── git
 | `internal/pipeline` | Resolves `install`, `test`, `build` and `runtime` |
 | `internal/workspace` | The checkout of each job |
 | `internal/executor` | Runs a step as a process or with `docker run` |
+| `internal/notify` | Sends the failure webhook |
 | `internal/logs` | One log file for each job, in `DATA_DIR/logs` |
 
 The database contains all data about the GitHub Apps and the Coolify hosts.
@@ -46,12 +47,12 @@ values that the server must have before it opens the database. Refer to
 
 1. `POST /webhook/{slug}` must return 2xx in GitHub's window of approximately 10 seconds.
 2. The server examines the HMAC with the webhook secret of that App.
-3. The server ignores a repository with no binding or a binding that is off. It also ignores a branch that is not in the list.
+3. The server records each delivery from here, with its answer. It ignores a repository with no binding or a binding that is off. It also ignores a branch that is not in the list.
 4. A fork pull request that the settings do not let run gets a job that reports `skipped`.
 5. The server ignores a delivery id that has a job that is not complete.
 6. The server keeps one live job for each commit. Refer to the list below.
 7. The server queues the job for the new SHA, and the handler returns 202.
-8. The runner gets an installation token and makes the Check Run.
+8. The runner gets an installation token and makes the Check Run. If the job waits for a slot, the Check Run is `queued`.
 9. The runner fetches the commit, detaches it and removes the remote.
 10. A fork pull request falls back to `refs/pull/N/head` for the fetch.
 11. The runner runs the pipeline with a timeout, with `docker run` or as a process.
@@ -83,6 +84,9 @@ job starts a new job, and you can use this to debug. The server accepts
 - [ADR 003](/reference/decisions/003-github-app/): our GitHub App, not the GitHub connector of Coolify.
 - [ADR 004](/reference/decisions/004-docker-executor/): `runtime:` is `docker run`. Fork pull requests stay off until Docker works.
 - [ADR 005](/reference/decisions/005-check-suite-gating/): `check_suite` and `check_run` only, one Check Run for each job, one live job for each commit.
+- [ADR 007](/reference/decisions/007-manual-runs/): a manual run takes a branch only.
+- [ADR 008](/reference/decisions/008-dependency-cache/): an optional dependency cache for each repository, never for forks.
+- [ADR 009](/reference/decisions/009-api-tokens/): API tokens that cannot extend their own access.
 
 ### Prior art
 

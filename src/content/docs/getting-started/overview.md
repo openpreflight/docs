@@ -74,8 +74,9 @@ openpreflight does not do these things:
 - No matrices. You get one pipeline for each commit, not one for each
   combination of versions. A path filter can skip a Check Run, but it does not
   make one job for each directory.
-- No caches and no artifacts. Each job starts from a new shallow clone.
-  The server keeps nothing between jobs and gives nothing to the next step.
+- No artifacts. Each job starts from a new shallow clone, and the server keeps
+  no build results. An optional
+  [dependency cache](/configure/dependency-cache/) keeps downloaded packages.
 - A limit on the workspace size. `max_workspace_bytes` (default 1 GiB)
   is the maximum size of each job workspace.
 - GitHub only. openpreflight uses Check Runs, and no other forge has them.

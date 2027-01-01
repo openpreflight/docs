@@ -61,6 +61,25 @@ repository cards on the overview, or from **Repos**.
 (`/repos/{id}/resolve`) shows the plan for a branch, a tag or a commit. Refer
 to [Dry run](/configure/dry-run/).
 
+## Run now
+
+**Run now** on the repository page queues a job for the newest commit of a
+branch, without a push. Use it after you add a repository or change its binding.
+Type a branch, or leave the box empty for the default branch. From 2.6.0.
+
+- The branch list and the [path filter](/configure/path-filters/) of the binding do not apply.
+- If the commit has a job that is not complete, the server opens that job and does not queue a new one.
+- Only a branch of the repository is accepted, not a commit, a tag or a pull request. [ADR 007](/reference/decisions/007-manual-runs/) gives the reason.
+
+The route is `POST /api/v1/bindings/{id}/run`.
+
+## Jobs that wait
+
+If all the job slots are in use, a new job waits. From 2.6.0, its Check Run
+shows `queued` on the commit until the job starts. Before that release, GitHub
+showed nothing for a job that waited. The number of slots is
+`max_concurrent_jobs`. Refer to [Settings](/reference/configuration/#settings).
+
 ## Skip reasons
 
 A `skipped` Check Run means that the server found nothing to do. It is not a

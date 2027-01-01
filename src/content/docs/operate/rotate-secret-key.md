@@ -7,7 +7,7 @@ sidebar:
 This procedure replaces `CI_SECRET_KEY` with a new key. At the next start, the server encrypts the stored secrets again with the new key.
 
 :::caution
-Keep a copy of `CI_SECRET_KEY` in a safe location. If you lose the key, the server cannot decrypt the stored secrets: the GitHub App private keys, the webhook secrets and the Coolify tokens.
+Keep a copy of `CI_SECRET_KEY` in a safe location. If you lose the key, the server cannot decrypt the stored secrets. These are the GitHub App private keys, the webhook secrets, the Coolify tokens, the repository secrets and the failure webhook.
 :::
 
 ## Before you start

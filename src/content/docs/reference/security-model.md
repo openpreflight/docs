@@ -46,7 +46,11 @@ flags:
 --user <uid>:<gid>                never root
 --security-opt no-new-privileges  no setuid escalation
 --cap-drop ALL                    every Linux capability dropped
+--pids-limit 4096                 no fork bomb
 ```
+
+The operator can also set a memory limit and a CPU limit. Refer to
+[Settings](/reference/configuration/#settings).
 
 The job container **does not get the Docker engine socket**. Thus, a step
 cannot get to the engine that started it, and it cannot start other
@@ -57,8 +61,9 @@ container. Thus, a pipeline cannot change the toolchain of the container.
 
 ## Secrets at rest
 
-The server encrypts the secret columns (App PEM, webhook secret, Coolify token)
-with AES-256-GCM. A GET response gives a redacted marker, not the value. The
+The server encrypts the secret columns with AES-256-GCM: App PEM, webhook secret,
+Coolify token, [repository secrets](/configure/secrets/) and the
+[failure webhook](/configure/notifications/). No GET response gives a value. The
 key material is `CI_SECRET_KEY`. To rotate it, refer to
 [Rotate CI_SECRET_KEY](/operate/rotate-secret-key/).
 
@@ -75,6 +80,9 @@ first pipeline step.
 The server makes each job environment from nothing. It contains no
 `CI_SECRET_KEY`, no PEMs, no webhook secrets, no Coolify tokens and no
 installation token.
+
+A job gets the secrets of its own repository only. A fork job gets no secrets
+and no dependency cache.
 
 ## Fork pull requests
 
@@ -102,7 +110,8 @@ must have a CSRF token. A bearer caller sends no cookie, thus it does not send
 a CSRF token.
 
 A change of the password **deletes all sessions of that user**. This includes
-the bearer tokens of a CLI. The browser that changed the password gets a new
+the bearer tokens of a CLI. It also revokes all
+[API tokens](/configure/api-tokens/). The browser that changed the password gets a new
 cookie. All other clients must sign in again. To remove access, change the
 password.
 

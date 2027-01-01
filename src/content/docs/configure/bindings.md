@@ -52,6 +52,6 @@ which the values apply is in [How configuration resolves](/reference/resolution/
 1. Commit a [pipeline](/configure/pipelines/), or use the
    [inferred defaults](/reference/resolution/#inferred-defaults).
 2. On the **Edit** page of the binding, click **Test configuration** to do a [dry run](/configure/dry-run/).
-3. Push to a branch that the binding accepts.
+3. Push to a branch that the binding accepts. To get a first result without a push, click [Run now](/use/runs/#run-now).
 
 The server reports one Check Run, with a link to the full [log](/use/logs/).
