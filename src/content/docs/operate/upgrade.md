@@ -48,6 +48,7 @@ The record of the job is different for a signal and for a kill.
 Compose sets `stop_grace_period: 30s` to match the wait. If you make it shorter, the container runtime kills the server before the jobs are cancelled. You then get the kill result.
 
 - After a signal, the Check Run is cancelled. The server does not retry a cancelled job. To run it again, refer to [Cancel and re-run](/use/runs/#cancel-and-re-run).
+- After the third kill of the same job, the server does not run it again. The job fails, and the Check Run gives the cause. The job itself can cause the kill, for example if it uses all the memory.
 - After a kill, the job uses the Check Run that it made before the kill, and sets it back to `in_progress`.
 - If GitHub does not accept that change, the server makes a new Check Run. Example: the Check Run was deleted, or the App was installed again.
 
