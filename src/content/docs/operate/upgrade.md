@@ -77,7 +77,12 @@ The versions use semantic versioning:
 | Patch | Corrections, UI and docs. No schema change and no contract change. |
 
 A minor release can contain a migration. "New items only" means that your current configuration does the same thing after the upgrade. It does not mean that the schema does not change.
-Thus, make a backup before a minor upgrade also.
+
+A patch release can contain a migration that corrects data. It does not change the schema.
+Release 2.5.1 has one: `0011_rerun_keeps_fork`. Before 2.5.1, a re-run of a fork pull request was not recorded as a fork job.
+The migration corrects these records, thus the server applies the [fork settings](/configure/fork-pull-requests/) if you run them again.
+
+Thus, make a backup before each upgrade.
 
 ## Related
 
