@@ -100,7 +100,15 @@ the engine, and does not only stop the `docker run` client. The route is
 the server returns `409`.
 
 **Re-run** queues a new job for the same commit, with a new Check Run. It does
-not change the previous job. The previous Check Run stays on the commit as a record. The
+not change a job that is complete. The previous Check Run stays on the commit as a record. The
 new job reads the binding again, thus changed binding values apply. If the
 repository has no active binding, the server refuses the re-run with `409`.
 The route is `POST /api/v1/jobs/{id}/rerun`.
+
+Each commit has a maximum of one live job. If a job for the commit is queued or
+runs, **Re-run** cancels it before the server queues the new job.
+
+A re-run of a [fork pull request](/configure/fork-pull-requests/) is also a fork
+job. The server applies the fork settings again, with their current values. If
+these settings do not let the job run, its Check Run completes as `skipped`. The
+response then gives the cause in `will_skip`.
