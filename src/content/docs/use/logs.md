@@ -65,6 +65,8 @@ rule as the snapshot `GET`: a session, or a shareable log.
 
 The page also has a meta-refresh. Thus the log updates without JavaScript.
 
+Before 2.5.1, the server held the stream until it had 4 KB or the job ended.
+
 The snapshot `GET /api/v1/jobs/{id}/logs` does not change, and a proxy does not
 have to do a special configuration for it.
 
