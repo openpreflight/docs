@@ -85,6 +85,14 @@ The migration corrects these records, thus the server applies the [fork settings
 
 Thus, make a backup before each upgrade.
 
+### Exception in 2.6.0
+
+Release 2.6.0 adds a limit of 4096 processes for each Docker job. Before, there was no limit.
+The limit is on after the upgrade, also on a server that you installed before 2.6.0. It prevents a fork bomb in one job that stops the full server.
+
+Usual builds stay far below the limit. If a job gets to it, the job fails with an error such as `Resource temporarily unavailable`.
+To change the limit, set `job_pids_limit` in **Settings → Runner**. Refer to [Settings](/reference/configuration/#settings).
+
 ## Related
 
 - [Backup and restore](/operate/backup-restore/)
