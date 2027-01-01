@@ -34,7 +34,8 @@ performance decision.
 | Untrusted (fork pull request), or a job with `runtime:` | Docker | `docker run --rm` in a container, with all capabilities removed |
 
 The process executor is the default. For a repository that you control, you
-trust the code in the checkout. The process executor is not a sandbox.
+trust the code in the checkout. The process executor is not a sandbox. To stop
+its use for all jobs, refer to [Docker for all jobs](/configure/docker-only/).
 
 The Docker executor runs code that you do not control. Job containers get these
 flags:

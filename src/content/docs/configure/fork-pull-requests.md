@@ -54,8 +54,8 @@ commit. If the file has no `runtime:`, the image comes from `default_runtime`.
 On the [run page](/use/runs/), the origin of `runtime` is then
 `settings (default_runtime, for a fork commit)`.
 
-`default_runtime` applies to fork commits only. A job for a commit on the
-repository itself does not use it.
+A job for a commit on the repository itself does not use `default_runtime`,
+unless `docker_only` is on. Refer to [Docker for all jobs](/configure/docker-only/).
 
 The [dry run](/configure/dry-run/) resolves a commit of the repository, not a
 fork pull request. Thus it does not show the `default_runtime` value for forks.

@@ -43,7 +43,13 @@ The **/status** page in the operator UI shows the same report as `GET /health?ve
 
 ## The Docker component
 
-An unreachable Docker engine is not always a problem. An install does not use an engine if it has no `default_runtime`, skips fork pull requests, and has no pipeline file with `runtime:`.
+An unreachable Docker engine is not always a problem. An install does not use an engine if all these conditions are true:
+
+- It has no `default_runtime`.
+- `docker_only` is off.
+- It skips fork pull requests.
+- No pipeline file sets `runtime:`.
+
 For this install, the page shows that the engine is not necessary. It does not show an error.
 The page also tells you that a pipeline file can set `runtime:`. The server cannot see that file before it receives the commit.
 

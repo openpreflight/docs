@@ -15,7 +15,8 @@ repositories has a binding, and the list of bindings is the allow-list.
 :::caution
 Add only private repositories that you trust. A pipeline runs the commands
 of the repository, as a process on the server host or in a `docker run`
-container when `runtime:` is set.
+container when `runtime:` is set. To use a container for all jobs, refer to
+[Docker for all jobs](/configure/docker-only/).
 :::
 
 ## Procedure

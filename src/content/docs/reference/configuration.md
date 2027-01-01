@@ -60,7 +60,8 @@ in the UI (**Configuration**, **Runner**, **Logs**), or with
 | `job_cpus` | `0` | The maximum CPU time of one Docker job, as a number of CPUs, for example `1.5`. `0` is no limit. From 2.6.0. |
 | `job_pids_limit` | `4096` | The maximum number of processes in one Docker job. `0` is no limit. The minimum is `32`. From 2.6.0. |
 | `repo_cache_mb` | `2048` | The maximum size of the [dependency cache](/configure/dependency-cache/) of one repository, in MiB. `0` is no limit. The minimum is `64`. From 2.6.0. |
-| `default_runtime` | empty | The Docker image for a fork job if its pipeline file has no `runtime:`. It applies to fork commits only. |
+| `default_runtime` | empty | The Docker image for a fork job if its pipeline file has no `runtime:`. With `docker_only`, it also applies to all other jobs. |
+| `docker_only` | `false` | If `true`, no job runs as a process on the server. To save `true`, Docker and `default_runtime` are necessary. Refer to [Docker for all jobs](/configure/docker-only/). From 2.6.0. |
 | `skip_fork_prs` | `true` | If `true`, the server does not run fork pull requests. Their Check Runs complete as `skipped`. To save `false`, Docker and `default_runtime` are necessary. Refer to [Fork pull requests](/configure/fork-pull-requests/). |
 
 A database from an earlier release keeps its check name. A branch protection
@@ -125,7 +126,7 @@ The pipeline file is in the repository, at `default_pipeline_file` or at the
 
 | Name | Default | Meaning |
 |---|---|---|
-| `runtime` | empty (the process executor) | The Docker image for the steps. Empty runs the steps on the server host. The server image contains only `git`, `nodejs` and `npm`. |
+| `runtime` | empty (the process executor) | The Docker image for the steps. Empty runs the steps on the server host, or in `default_runtime` if `docker_only` is on. The server image contains only `git`, `nodejs` and `npm`. |
 | `install` | the binding command, then the inferred command | The install command. |
 | `test` | the binding command, then the inferred command | The test command. |
 | `build` | the binding command, then the inferred command | The build command. |

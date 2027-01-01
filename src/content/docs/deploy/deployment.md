@@ -55,7 +55,7 @@ The two compose files map `8080:8080` and use three mounts:
 |---|---|---|
 | `ci-data` | `/data` | yes: `ci.db`, encrypted secrets, job history, logs |
 | `ci-workspace` | `/workspace` | no, but a volume keeps checkouts out of the writable layer of the container |
-| host socket | `/var/run/docker.sock` | no; necessary for `runtime:` and fork pull requests |
+| host socket | `/var/run/docker.sock` | no; necessary for `runtime:`, fork pull requests and `docker_only` |
 
 To make a backup of `/data`, refer to [Backup and restore](/operate/backup-restore/).
 

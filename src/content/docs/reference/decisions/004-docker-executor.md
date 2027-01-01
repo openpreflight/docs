@@ -26,6 +26,7 @@ UUID" job API. The remote-host path is what Docker supports
   never receives `docker.sock`. Because image names must match a
   strict pattern, `runtime` cannot become extra CLI flags.
 - Empty `runtime` keeps the process executor (Node/git in this image).
+  [ADR 010](/reference/decisions/010-docker-only/) adds a setting that stops this.
 - If `runtime` is set (or the job is a fork) and the engine is unreachable,
   the job fails outright. There is no silent fallback to the process executor.
 - With `CI_DOCKER_HOST` (else `DOCKER_HOST`), jobs run on a different Docker

@@ -64,7 +64,8 @@ These rules keep one live job for each commit:
 - A `rerequested` delivery cancels that job first.
 - The server cancels an older job that is not complete for the same repository and ref on a different SHA.
 
-A job uses `docker run` if `runtime` is set or if the job is a fork job.
+A job uses `docker run` if `runtime` is set, if the job is a fork job, or if
+`docker_only` is on.
 Other jobs run as a process on the host.
 
 `GET /runs/{id}` is the `details_url` of the Check Run. GitHub does not fetch
@@ -87,6 +88,7 @@ job starts a new job, and you can use this to debug. The server accepts
 - [ADR 007](/reference/decisions/007-manual-runs/): a manual run takes a branch only.
 - [ADR 008](/reference/decisions/008-dependency-cache/): an optional dependency cache for each repository, never for forks.
 - [ADR 009](/reference/decisions/009-api-tokens/): API tokens that cannot extend their own access.
+- [ADR 010](/reference/decisions/010-docker-only/): a setting that runs all jobs in Docker.
 
 ### Prior art
 

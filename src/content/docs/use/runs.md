@@ -23,8 +23,9 @@ The run page shows the commit, the branch, the trigger and the run time. Two
 more fields show how the server made the plan.
 
 **Executor** is `worker process` or `docker: <image>`. A job runs with the
-process executor, unless its pipeline file sets `runtime:` or it is a
-[fork pull request](/configure/fork-pull-requests/).
+process executor, unless its pipeline file sets `runtime:`, it is a
+[fork pull request](/configure/fork-pull-requests/), or
+[`docker_only`](/configure/docker-only/) is on.
 
 **Plan from** gives the source of the commands: the pipeline file,
 `binding commands`, or an inferred default such as
