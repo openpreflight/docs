@@ -20,9 +20,10 @@ who can push to it.
 ## Procedure
 
 1. Open **Repos**, and click the repository.
-2. In **Secrets**, type the **Name**, for example `NPM_TOKEN`.
-3. Type the **Value**.
-4. Click **Save secret**.
+2. In **Secrets**, click **Add a secret**.
+3. Type the **Name**, for example `NPM_TOKEN`.
+4. Type the **Value**.
+5. Click **Save secret**.
 
 To replace a value, save the same name again. To delete a secret, click
 **Remove**. For the API routes, refer to [Bindings](/reference/api/#bindings).

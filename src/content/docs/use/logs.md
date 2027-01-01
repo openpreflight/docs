@@ -26,6 +26,22 @@ connected. The four readers do not interpret these codes: the run page, the live
 log, the Check Run on GitHub and the JSON API. Without this step, a line with color
 shows as `[42m[30m generating static routes [39m[49m`.
 
+## The log on the run page
+
+From 2.6.0, the run page divides the log into its steps. Click a step to open or
+close it. If the job failed, the page opens the step that failed and marks the
+lines with an error.
+
+| Control | Effect |
+|---|---|
+| **Show the error in the log** | Goes to the first line with an error. |
+| A line number | Puts a link to that line in the address bar. |
+| **All steps** | Opens or closes all the steps. |
+| Wrap, copy and download | Applies to the full log. |
+| **Follow** | Keeps the newest line in view when the job runs. Scroll up to stop it. |
+
+These controls use JavaScript. Without it, the page shows the log as plain text.
+
 ## Shareable logs
 
 `GET /runs/{id}` is the `details_url` that GitHub links to. GitHub does not
@@ -63,7 +79,7 @@ on disk. Each subsequent event adds new bytes. The stream ends with
 `event: finished` when the job is complete. The stream has the same access
 rule as the snapshot `GET`: a session, or a shareable log.
 
-The page also has a meta-refresh. Thus the log updates without JavaScript.
+Without JavaScript, the page loads again each three seconds when the job runs.
 
 Before 2.5.1, the server held the stream until it had 4 KB or the job ended.
 

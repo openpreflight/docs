@@ -13,6 +13,10 @@ how to cancel or re-run a job.
 | `/repos/{id}` | The jobs of one repository |
 | `/runs/{id}` | The job for one commit |
 
+From 2.6.0, these pages and the overview update in place when a job runs. To
+find a page, a repository or a recent job, press ⌘K, or Ctrl K on Windows and
+Linux.
+
 ## The run page
 
 `GET /runs/{id}` is the target of the **Details** link on the Check Run.
@@ -54,8 +58,8 @@ For a commit that did not run, use the [dry run](/configure/dry-run/).
 
 ## The repository page
 
-`GET /repos/{id}` shows one repository: its configuration, its last job with
-the run time and the cause of a failure, and its recent jobs. Open it from the
+`GET /repos/{id}` shows one repository: its configuration, its secrets and
+its recent jobs. A bar for each recent job shows its run time and its result. Open it from the
 repository cards on the overview, or from **Repos**.
 
 **Edit** opens the binding fields (`/repos/{id}/edit`). **Dry run**
