@@ -57,7 +57,7 @@ same commit. Then branch protection reads the Check Run that finished last.
 
 ## Consequences
 
-- The ceiling is real: no build matrices, no dependency cache, no fan-out
+- The ceiling is real: no build matrices, no fan-out
   across machines, no cross-repository dependent pipelines. This design chose a
   queue depth of one server. Treat it as the shape of the tool, not as a gap to
   avoid.
@@ -73,4 +73,7 @@ same commit. Then branch protection reads the Check Run that finished last.
   for it.
 - A trigger for a job without a suite (a cron build, a manual "build this tag")
   must have a new decision here first. Such a trigger has no commit status to
-  write to.
+  write to. [ADR 007](/reference/decisions/007-manual-runs/) is that decision for
+  a manual run.
+- This ADR also excluded a dependency cache.
+  [ADR 008](/reference/decisions/008-dependency-cache/) adds one.

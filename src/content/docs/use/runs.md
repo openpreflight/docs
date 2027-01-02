@@ -13,6 +13,10 @@ how to cancel or re-run a job.
 | `/repos/{id}` | The jobs of one repository |
 | `/runs/{id}` | The job for one commit |
 
+From 2.6.0, these pages and the overview update in place when a job runs. To
+find a page, a repository or a recent job, press ⌘K, or Ctrl K on Windows and
+Linux.
+
 ## The run page
 
 `GET /runs/{id}` is the target of the **Details** link on the Check Run.
@@ -23,8 +27,9 @@ The run page shows the commit, the branch, the trigger and the run time. Two
 more fields show how the server made the plan.
 
 **Executor** is `worker process` or `docker: <image>`. A job runs with the
-process executor, unless its pipeline file sets `runtime:` or it is a
-[fork pull request](/configure/fork-pull-requests/).
+process executor, unless its pipeline file sets `runtime:`, it is a
+[fork pull request](/configure/fork-pull-requests/), or
+[`docker_only`](/configure/docker-only/) is on.
 
 **Plan from** gives the source of the commands: the pipeline file,
 `binding commands`, or an inferred default such as
@@ -53,13 +58,32 @@ For a commit that did not run, use the [dry run](/configure/dry-run/).
 
 ## The repository page
 
-`GET /repos/{id}` shows one repository: its configuration, its last job with
-the run time and the cause of a failure, and its recent jobs. Open it from the
+`GET /repos/{id}` shows one repository: its configuration, its secrets and
+its recent jobs. A bar for each recent job shows its run time and its result. Open it from the
 repository cards on the overview, or from **Repos**.
 
 **Edit** opens the binding fields (`/repos/{id}/edit`). **Dry run**
 (`/repos/{id}/resolve`) shows the plan for a branch, a tag or a commit. Refer
 to [Dry run](/configure/dry-run/).
+
+## Run now
+
+**Run now** on the repository page queues a job for the newest commit of a
+branch, without a push. Use it after you add a repository or change its binding.
+Type a branch, or leave the box empty for the default branch. From 2.6.0.
+
+- The branch list and the [path filter](/configure/path-filters/) of the binding do not apply.
+- If the commit has a job that is not complete, the server opens that job and does not queue a new one.
+- Only a branch of the repository is accepted, not a commit, a tag or a pull request. [ADR 007](/reference/decisions/007-manual-runs/) gives the reason.
+
+The route is `POST /api/v1/bindings/{id}/run`.
+
+## Jobs that wait
+
+If all the job slots are in use, a new job waits. From 2.6.0, its Check Run
+shows `queued` on the commit until the job starts. Before that release, GitHub
+showed nothing for a job that waited. The number of slots is
+`max_concurrent_jobs`. Refer to [Settings](/reference/configuration/#settings).
 
 ## Skip reasons
 

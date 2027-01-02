@@ -24,6 +24,10 @@ that the docs do not use for the same concept, and the meaning.
 | process executor | worker process | The executor that runs steps as processes on the server host. |
 | Docker executor | container executor | The executor that runs steps with `docker run`. |
 | path filter | path rule | A pattern that a changed file must match, for the commit to get a job. |
+| secret | repository variable | A value that the server encrypts and gives to the jobs of one repository. |
+| dependency cache | build cache | The directory that the jobs of one repository share for downloaded packages. |
+| API token | access key | A credential that lets a script use the API. |
+| delivery | webhook event | One webhook that GitHub sent, with its own id. |
 | dry run | preview, simulation | A plan of what a commit will run, made without a job. |
 | fork pull request | external PR | A pull request from a fork of the repository. |
 

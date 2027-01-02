@@ -11,6 +11,7 @@ This page gives the routes of the JSON API, with the method and the purpose of e
 All routes must have a session, but `/health`, `/webhook/{slug}` and a
 shareable `/runs/{id}` do not. The UI sends a session cookie. The CLI sends
 `Authorization: Bearer <token>`. To get a token, send JSON to `/api/v1/login`.
+For a script, use an [API token](/configure/api-tokens/).
 For the expiry of sessions and the CSRF rules, refer to
 [Sessions](/reference/security-model/#sessions).
 
@@ -32,9 +33,21 @@ them.
 |---|---|---|
 | `GET` | `/api/v1/settings` | Read the settings row |
 | `PATCH` | `/api/v1/settings` | Change the settings |
-| `POST` | `/api/v1/password` | Change the admin password |
+| `POST` | `/api/v1/password` | Change the admin password (session only) |
+| `GET` | `/api/v1/tokens` | List the API tokens, without their values (session only) |
+| `POST` | `/api/v1/tokens` | Make an API token (session only) |
+| `DELETE` | `/api/v1/tokens/{id}` | Revoke an API token (session only) |
+| `GET` | `/api/v1/failure-webhook` | Returns `{ set, host }`, not the URL |
+| `PUT` | `/api/v1/failure-webhook` | Set the failure webhook (`{ url }`) |
+| `DELETE` | `/api/v1/failure-webhook` | Remove the failure webhook |
+| `POST` | `/api/v1/failure-webhook/test` | Send a test message. Returns `502` if the receiver refuses it. |
 
-For the fields, refer to [Settings](/reference/configuration/#settings).
+For the fields, refer to [Settings](/reference/configuration/#settings). "Session
+only" means that the route refuses an API token.
+
+`POST /api/v1/tokens` accepts `name`, `access` (`read` or `full`, default `read`)
+and `expires_in_days` (default `90`, `0` for no expiry). It returns the value one
+time, in `token`.
 
 ## Coolify
 
@@ -62,19 +75,36 @@ For the fields, refer to [Settings](/reference/configuration/#settings).
 | `POST` | `/api/v1/github-apps/{id}/test` | Test the App JWT and the installations |
 | `GET` | `/api/v1/github-apps/{id}/repos` | List the installations and their repositories |
 | `DELETE` | `/api/v1/github-apps/{id}` | Remove an App |
+| `GET` | `/api/v1/deliveries` | List the webhook deliveries (`outcome`, `repo`, `limit`) |
+
+`GET /api/v1/deliveries` returns `{ "deliveries": [...], "rejected": [...] }`, with
+the newest delivery first. `outcome` is `queued`, `duplicate`, `ignored`, `ping`
+or `error`. `limit` defaults to 100, and the maximum is 500. `rejected` counts the
+deliveries of each App with an incorrect signature. Refer to
+[Webhook deliveries](/operate/webhook-deliveries/).
 
 ## Bindings
 
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/api/v1/bindings` | List the bindings |
-| `PUT` | `/api/v1/bindings` | Add or change one binding (`paths` and `on_empty_pipeline` are optional) |
+| `PUT` | `/api/v1/bindings` | Add or change one binding (only `repo` and `github_app_id` are mandatory) |
 | `POST` | `/api/v1/bindings/bulk` | Set the bindings from the picker checkboxes |
 | `POST` | `/api/v1/bindings/{id}/toggle` | Turn a binding on or off |
 | `POST` | `/api/v1/bindings/{id}/resolve` | Dry run: the plan for a ref (`?ref=`) |
+| `POST` | `/api/v1/bindings/{id}/run` | Queue a job for the newest commit of a branch (`{ branch }`) |
+| `GET` | `/api/v1/bindings/{id}/secrets` | List the names of the secrets |
+| `PUT` | `/api/v1/bindings/{id}/secrets` | Add or replace a secret (`{ name, value }`) |
+| `DELETE` | `/api/v1/bindings/{id}/secrets/{name}` | Remove a secret |
+| `DELETE` | `/api/v1/bindings/{id}/cache` | Clear the dependency cache |
 | `DELETE` | `/api/v1/bindings/{id}` | Remove a binding |
 
 For the fields, refer to [Binding fields](/reference/configuration/#binding-fields).
+`PUT /api/v1/bindings` sets a field that you leave out to its default.
+
+`POST /api/v1/bindings/{id}/run` returns `202` with `{ status, job }`. `status` is
+`queued` or `already queued`. If the binding is off, the server returns `409`.
+Refer to [Run now](/use/runs/#run-now).
 
 ### Dry run
 

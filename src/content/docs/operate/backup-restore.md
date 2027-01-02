@@ -14,10 +14,10 @@ The server keeps its state in `DATA_DIR` and in `CI_SECRET_KEY`. Nothing else on
 |---|---|---|
 | `DATA_DIR/ci.db` | Settings, users, Coolify instances, GitHub Apps, bindings, job rows | Yes |
 | `DATA_DIR/logs/{job-id}.log` | The full log of one job | Yes, if you want the job history |
-| `WORKSPACE_DIR` | The checkout of each job. The server deletes it when the job ends. | No |
+| `WORKSPACE_DIR` | The checkout of each job, which the server deletes when the job ends, and the dependency caches | No |
 | `CI_SECRET_KEY` | The AES-256-GCM key for the encrypted columns | Yes, in a different location |
 
-The GitHub App private key (PEM), the webhook secrets and the Coolify tokens are encrypted columns in `ci.db`.
+The GitHub App private key (PEM), the webhook secrets, the Coolify tokens, the repository secrets and the failure webhook are encrypted columns in `ci.db`.
 A backup without the key restores the bindings and the job history, but no credentials. You must then paste the App again.
 The key without the database does not restore the configuration.
 

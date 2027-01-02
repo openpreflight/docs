@@ -89,8 +89,7 @@ configuration that you do not want to operate.
   [ADR 005](/reference/decisions/005-check-suite-gating/).
 - GitHub Apps and bindings are rows that you edit in the UI. An installation
   is not a block of environment variables.
-- The server encrypts its secrets at rest. Private keys, webhook secrets and
-  Coolify tokens are AES-256-GCM columns. Refer to
+- The server encrypts its secrets at rest, in AES-256-GCM columns. Refer to
   [Security model](/reference/security-model/).
 - All of the implementation is in `internal/`, with no plugin interface. The
   code is sufficiently small to audit.

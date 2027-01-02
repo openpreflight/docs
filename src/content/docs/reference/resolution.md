@@ -74,7 +74,8 @@ Set `runtime:` to an image that has the toolchain if the repository is not a
 Node.js project. If `runtime` is empty, the inferred commands run on the server
 host. The server image contains only `git`, `nodejs` and `npm`. A Go, Rust or
 Python job then fails with `go: not found` (or `cargo`, `pytest`). The server
-gives no warning. `default_runtime` applies to fork commits only.
+gives no warning. `default_runtime` applies to fork commits, and to other
+commits only if [`docker_only`](/configure/docker-only/) is on.
 :::
 
 ## Find the layer that set a value
@@ -90,7 +91,7 @@ Refer to [Runs](/use/runs/).
 **A repository with only a binding override.** There is no `.ci.yml`. The
 binding sets `test_cmd: make check`. The result is one step, `make check`, with
 the source `binding commands`. `timeout` comes from the settings. `runtime` is
-the process executor (the built-in default).
+the process executor (the built-in default), if `docker_only` is off.
 
 **A repository with a pipeline file that sets only the runtime.** `.ci.yml`
 contains only `runtime: node:22`. The repository has a `package.json` with a

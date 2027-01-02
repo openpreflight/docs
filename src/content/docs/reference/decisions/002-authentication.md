@@ -39,7 +39,9 @@ A password change deletes all sessions for that user.
   Because Bearer callers have no ambient cookie, the server does not check
   CSRF for them.
 
-There are no separate API tokens, no GitHub OAuth for the UI, and no roles.
+There is no GitHub OAuth for the UI, and there are no roles. This ADR also
+excluded separate API tokens. [ADR 009](/reference/decisions/009-api-tokens/) adds
+them.
 
 These routes are public without a session: `GET /health`, `POST /webhook/{slug}`,
 and `GET /runs/{id}` with the job logs. The last route is public only if the

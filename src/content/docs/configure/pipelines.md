@@ -41,13 +41,15 @@ stops, and the server reports the subsequent steps as skipped.
 ## Runtime
 
 `runtime` is a Docker image. If `runtime` is empty or not set, the steps run as
-processes on the server host, with the process executor.
+processes on the server host, with the process executor. To prevent this, refer to
+[Docker for all jobs](/configure/docker-only/).
 
 The server image contains only `git`, `nodejs` and `npm`. If the repository is
 not a Node.js project, set `runtime:` to an image that has the toolchain.
 Without it, a Go, Rust or Python job fails with `go: not found` (or `cargo`,
-`pytest`). The server does not show a warning before the job runs. `default_runtime` applies to
-[fork pull requests](/configure/fork-pull-requests/) only.
+`pytest`). The server does not show a warning before the job runs. `default_runtime`
+applies to [fork pull requests](/configure/fork-pull-requests/), and to other
+jobs only if `docker_only` is on.
 
 If `runtime` is set, the server uses `docker run --rm` with the Docker engine at
 `CI_DOCKER_HOST`. If that is not set, it uses `DOCKER_HOST`, and then the
@@ -80,6 +82,10 @@ uses it.
 A value in the pipeline file replaces the value from the binding or the
 inferred defaults. If the file sets one command, it supplies all three. The full order is in
 [How configuration resolves](/reference/resolution/).
+
+To give a token to a step, use a [secret](/configure/secrets/). To keep the
+downloaded packages between jobs, use the
+[dependency cache](/configure/dependency-cache/).
 
 To see the plan for a commit before you push, use the
 [dry run](/configure/dry-run/).
