@@ -21,6 +21,7 @@ That is a worse secret to keep in a script than a token.
 - A token is read-only unless the operator selects full access. The default
   expiry is 90 days. The operator can select no expiry.
 - There are two levels of access, and no scopes for each route or repository.
+  [ADR 011](/reference/decisions/011-mcp/) adds a third level.
   One admin has one server, and a scope list is a role system.
 - No token can make or list tokens, or change the password. If a token could, a
   person who stole it could keep access after the operator revokes it.

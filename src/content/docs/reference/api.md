@@ -11,7 +11,8 @@ This page gives the routes of the JSON API, with the method and the purpose of e
 All routes must have a session, but `/health`, `/webhook/{slug}` and a
 shareable `/runs/{id}` do not. The UI sends a session cookie. The CLI sends
 `Authorization: Bearer <token>`. To get a token, send JSON to `/api/v1/login`.
-For a script, use an [API token](/configure/api-tokens/).
+For a script, use an [API token](/configure/api-tokens/). For an AI agent, use
+the [MCP endpoint](/configure/ai-agents/).
 For the expiry of sessions and the CSRF rules, refer to
 [Sessions](/reference/security-model/#sessions).
 
@@ -134,7 +135,7 @@ with the infrastructure, not with the configuration. For the meaning of each fie
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/api/v1/jobs` | List the jobs (`repo`, `status`, `limit`, `offset`) |
+| `GET` | `/api/v1/jobs` | List the jobs (`repo`, `status`, `sha`, `limit`, `offset`) |
 | `GET` | `/api/v1/jobs/{id}` | Read one job |
 | `GET` | `/api/v1/jobs/{id}/logs` | The full log (session, or shareable logs) |
 | `GET` | `/api/v1/jobs/{id}/logs/stream` | The live log (SSE; session, or shareable logs) |

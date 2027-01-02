@@ -27,12 +27,16 @@ curl -H "Authorization: Bearer $OPENPREFLIGHT_TOKEN" https://ci.example.com/api/
 | Access | What the token can do |
 |---|---|
 | **Read only** (default) | All `GET` routes, but not the list of tokens |
+| **Read and run** | The same, and it can start and re-run jobs. From 2.7.0. |
 | **Full access** | All routes, but not the routes for tokens and the password |
 
 :::caution
 A token with full access can change the commands that run on your server host.
-Use **Read only** if the script does not change data.
+Use **Read only** if the script does not change data. Use **Read and run** if
+it only starts runs.
 :::
+
+To connect an AI agent, refer to [AI agents (MCP)](/configure/ai-agents/).
 
 ## Revoke a token
 
