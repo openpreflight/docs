@@ -89,6 +89,7 @@ job starts a new job, and you can use this to debug. The server accepts
 - [ADR 008](/reference/decisions/008-dependency-cache/): an optional dependency cache for each repository, never for forks.
 - [ADR 009](/reference/decisions/009-api-tokens/): API tokens that cannot extend their own access.
 - [ADR 010](/reference/decisions/010-docker-only/): a setting that runs all jobs in Docker.
+- [ADR 011](/reference/decisions/011-mcp/): an MCP endpoint for AI agents.
 
 ### Prior art
 
